@@ -936,6 +936,18 @@
       "defaultFavorite": true
     },
     {
+      "id": "ultramarine-green-shade",
+      "name": "Ultramarine (green shade)",
+      "code": "PB29",
+      "oklab": {
+        "l": 0.4127,
+        "a": -0.0423,
+        "b": -0.1947
+      },
+      "hex": "#003fb3",
+      "defaultFavorite": false
+    },
+    {
       "id": "genuine-indigo",
       "name": "Genuine indigo",
       "code": "NB1",
@@ -1045,6 +1057,18 @@
       },
       "hex": "#0091c1",
       "extinct": true,
+      "defaultFavorite": false
+    },
+    {
+      "id": "zirconium-vanadium-blue",
+      "name": "Zirconium vanadium blue",
+      "code": "PB71",
+      "oklab": {
+        "l": 0.6985,
+        "a": -0.0701,
+        "b": -0.0713
+      },
+      "hex": "#4fabcd",
       "defaultFavorite": false
     },
     {
@@ -1168,6 +1192,18 @@
       },
       "hex": "#59655a",
       "defaultFavorite": true
+    },
+    {
+      "id": "nitroso-green",
+      "name": "Nitroso green",
+      "code": "PG8",
+      "oklab": {
+        "l": 0.4839,
+        "a": -0.0615,
+        "b": 0.0458
+      },
+      "hex": "#436a42",
+      "defaultFavorite": false
     },
     {
       "id": "chrome-oxide-green",

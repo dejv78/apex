@@ -48,6 +48,9 @@ so it cannot drive a physical mixing model (Kubelka-Munk) by itself.
   because "nova" is a brand's product name. The id changed too, with no mapping: the pigment had
   only just become part of the default mix and no links to it existed. (Aqua green keeps its
   brand-bound name: only one maker sells that pigment.)
+- 2026-12-09: `nitroso-green` (PG8) was added back, with values supplied by the author. Three
+  pigments were added in all (PB71 Zirconium vanadium blue, PB29 Ultramarine (green shade), PG8
+  Nitroso green), which brings the list to 100.
 - `pigments.spec.ts` guards this: hex must match the clamped OKLab value within a tolerance.
 
 Pigments without a Colour Index name use a short made-up code (e.g. `P-T`); the `note` says why.
