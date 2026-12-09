@@ -79,7 +79,12 @@
         >
           <span class="swatch" [style.background]="p.hex"></span>
           <span class="code">{{ p.code }}</span>
-          <span class="name">{{ p.name }}</span>
+          <span class="name"
+            >{{ p.name }}
+            @if (p.fugitive) {
+              <app-fugitive-mark />
+            }
+          </span>
           <svg
             class="star"
             [class.on]="favorites.isFavorite(p.id)"

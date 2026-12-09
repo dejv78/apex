@@ -62,7 +62,12 @@
         >
           <span class="swatch" [style.background]="p.hex"></span>
           <span class="code">{{ p.code }}</span>
-          <span class="name">{{ p.name }}</span>
+          <span class="name"
+            >{{ p.name }}
+            @if (p.fugitive) {
+              <app-fugitive-mark />
+            }
+          </span>
           @if (isSelected(p)) {
             <svg class="tick" viewBox="0 0 24 24" aria-label="Selected">
               <path d="M5 12.5l4.5 4.5L19 7.5" />

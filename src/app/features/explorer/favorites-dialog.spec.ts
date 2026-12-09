@@ -35,6 +35,15 @@ describe('favorites dialog', () => {
 
   afterEach(() => document.querySelectorAll('app-favorites-dialog').forEach((d) => d.remove()));
 
+  it('marks fugitive pigments with a warning triangle behind the name, and only those', async () => {
+    const { open, dialog } = await setup();
+    await open();
+    const marks = dialog()!.querySelectorAll('button.row app-fugitive-mark');
+    expect(marks).toHaveLength(PIGMENTS.filter((p) => p.fugitive).length);
+    expect(marks[0].getAttribute('title')).toBe('Fugitive pigment');
+    expect(marks[0].parentElement!.classList).toContain('name');
+  });
+
   it('lists every pigment and stars the default favorites', async () => {
     const { open, rows } = await setup();
     await open();

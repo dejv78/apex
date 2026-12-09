@@ -39,6 +39,19 @@ describe('Explorer controls', () => {
     expect(el.querySelector('mat-select')).toBeNull(); // chips replace the dropdowns
   });
 
+  it('marks a fugitive pigment chip with a warning triangle, and a lasting one without', async () => {
+    const { el, chipTexts } = await setup(['aureolin', 'lemon-yellow']);
+    const chips = Array.from(el.querySelectorAll('mat-chip-row'));
+    expect(chipTexts()).toEqual([
+      expect.stringContaining('Aureolin'),
+      expect.stringContaining('Lemon yellow'),
+    ]);
+    expect(chips[0].querySelector('app-fugitive-mark')?.getAttribute('title')).toBe(
+      'Fugitive pigment',
+    );
+    expect(chips[1].querySelector('app-fugitive-mark')).toBeNull();
+  });
+
   it('shows only the basic controls, with the rest inside a collapsed "Advanced" accordion', async () => {
     const { el } = await setup();
     const panel = el.querySelector('mat-expansion-panel')!;

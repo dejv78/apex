@@ -90,6 +90,15 @@ describe('"Add pigment..." dialog', () => {
     expect(rowNames()).toEqual(byHue); // switching back restores the hue order
   });
 
+  it('marks fugitive pigments with a warning triangle behind the name, and only those', async () => {
+    const { open, dialog } = await setup();
+    await open();
+    const marks = dialog()!.querySelectorAll('button.row app-fugitive-mark');
+    expect(marks).toHaveLength(PIGMENTS.filter((p) => p.fugitive).length);
+    expect(marks[0].getAttribute('title')).toBe('Fugitive pigment');
+    expect(marks[0].parentElement!.classList).toContain('name');
+  });
+
   it('searches the name and the code as full text', async () => {
     const { open, type, rowNames, rowCodes, rows, dialog } = await setup();
     await open();
