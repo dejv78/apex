@@ -51,6 +51,11 @@ so it cannot drive a physical mixing model (Kubelka-Munk) by itself.
 - 2026-12-09: `nitroso-green` (PG8) was added back, with values supplied by the author. Three
   pigments were added in all (PB71 Zirconium vanadium blue, PB29 Ultramarine (green shade), PG8
   Nitroso green), which brings the list to 100.
+- 2026-12-09: names with a "-ish" direction were unified to the "(<color> shade)" style, ids
+  included (no mapping, as no links were relied on): `ultramarine-violet-reddish` and `-blueish`,
+  `phthalo-blue-reddish` and `-greenish`, `phthalo-green-blueish` and `-yellowish` are now
+  `ultramarine-violet-red-shade`, `-blue-shade`, `phthalo-blue-red-shade`, `-green-shade`,
+  `phthalo-green-blue-shade` and `-yellow-shade`. Names read "Phthalo blue (red shade)" and so on.
 - `pigments.spec.ts` guards this: hex must match the clamped OKLab value within a tolerance.
 
 Pigments without a Colour Index name use a short made-up code (e.g. `P-T`); the `note` says why.

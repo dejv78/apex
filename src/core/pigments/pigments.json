@@ -824,8 +824,8 @@
       "defaultFavorite": true
     },
     {
-      "id": "ultramarine-violet-reddish",
-      "name": "Ultramarine violet reddish",
+      "id": "ultramarine-violet-red-shade",
+      "name": "Ultramarine violet (red shade)",
       "code": "PV15",
       "oklab": {
         "l": 0.7007,
@@ -862,8 +862,8 @@
       "defaultFavorite": true
     },
     {
-      "id": "ultramarine-violet-blueish",
-      "name": "Ultramarine violet blueish",
+      "id": "ultramarine-violet-blue-shade",
+      "name": "Ultramarine violet (blue shade)",
       "code": "PV15",
       "oklab": {
         "l": 0.4525,
@@ -924,8 +924,8 @@
       "defaultFavorite": false
     },
     {
-      "id": "phthalo-blue-reddish",
-      "name": "Phthalo blue reddish",
+      "id": "phthalo-blue-red-shade",
+      "name": "Phthalo blue (red shade)",
       "code": "PB15:6",
       "oklab": {
         "l": 0.4165,
@@ -973,8 +973,8 @@
       "defaultFavorite": true
     },
     {
-      "id": "phthalo-blue-greenish",
-      "name": "Phthalo blue greenish",
+      "id": "phthalo-blue-green-shade",
+      "name": "Phthalo blue (green shade)",
       "code": "PB15:3",
       "oklab": {
         "l": 0.4225,
@@ -1134,8 +1134,8 @@
       "defaultFavorite": true
     },
     {
-      "id": "phthalo-green-blueish",
-      "name": "Phthalo green blueish",
+      "id": "phthalo-green-blue-shade",
+      "name": "Phthalo green (blue shade)",
       "code": "PG7",
       "oklab": {
         "l": 0.5018,
@@ -1146,8 +1146,8 @@
       "defaultFavorite": true
     },
     {
-      "id": "phthalo-green-yellowish",
-      "name": "Phthalo green yellowish",
+      "id": "phthalo-green-yellow-shade",
+      "name": "Phthalo green (yellow shade)",
       "code": "PG36",
       "oklab": {
         "l": 0.5765,

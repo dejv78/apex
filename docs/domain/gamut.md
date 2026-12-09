@@ -8,7 +8,7 @@ at first; it was removed from the UI on 2026-11-26 (redundant next to the mixtur
 use to a painter). `convexHull` stays in the core, now used for the mixture and sRGB outlines.
 
 - Linear mixing in OKLab can never leave the hull, but real (subtractive) mixing can. Observed with
-  Mixbox: lemon yellow + phthalo blue (reddish) gives a green (OKLCH C 0.176, h 143) outside the hull
+  Mixbox: lemon yellow + phthalo blue (red shade) gives a green (OKLCH C 0.176, h 143) outside the hull
   of the visible pigments' masstones.
 - The hull is computed over the a/b plane only; lightness is ignored. A proper pigment gamut is a
   3D (L, a, b) solid, and mixtures with white/black/tints change L and C together.

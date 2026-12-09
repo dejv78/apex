@@ -64,25 +64,25 @@ describe('ExplorerState', () => {
 
   it('adds a clicked pigment and removes it when it is clicked again, keeping the others', () => {
     const state = setup();
-    state.selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
+    state.selection.set(['lemon-yellow', 'phthalo-blue-red-shade']);
     const byId = (id: string) => state.allPigments.find((p) => p.id === id)!;
     state.pick(byId('viridian'));
-    expect(state.selection()).toEqual(['lemon-yellow', 'phthalo-blue-reddish', 'viridian']);
+    expect(state.selection()).toEqual(['lemon-yellow', 'phthalo-blue-red-shade', 'viridian']);
     state.pick(byId('lemon-yellow'));
-    expect(state.selection()).toEqual(['phthalo-blue-reddish', 'viridian']);
+    expect(state.selection()).toEqual(['phthalo-blue-red-shade', 'viridian']);
     state.pick(byId('viridian'));
-    expect(state.selection()).toEqual(['phthalo-blue-reddish']);
+    expect(state.selection()).toEqual(['phthalo-blue-red-shade']);
   });
 
   it('gives every selected pigment a trail to every other', () => {
     const state = setup();
-    state.selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
+    state.selection.set(['lemon-yellow', 'phthalo-blue-red-shade']);
     const byId = (id: string) => state.allPigments.find((p) => p.id === id)!;
     state.pick(byId('viridian'));
     state.pick(byId('ultramarine-deep'));
     expect(state.selection()).toEqual([
       'lemon-yellow',
-      'phthalo-blue-reddish',
+      'phthalo-blue-red-shade',
       'viridian',
       'ultramarine-deep',
     ]);
@@ -146,11 +146,11 @@ describe('ExplorerState', () => {
 
   it('unselects a pigment by id, leaving the others in order', () => {
     const state = setup();
-    state.selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
+    state.selection.set(['lemon-yellow', 'phthalo-blue-red-shade']);
     state.unselect('lemon-yellow');
-    expect(state.selection()).toEqual(['phthalo-blue-reddish']);
+    expect(state.selection()).toEqual(['phthalo-blue-red-shade']);
     state.unselect('not-selected');
-    expect(state.selection()).toEqual(['phthalo-blue-reddish']);
+    expect(state.selection()).toEqual(['phthalo-blue-red-shade']);
   });
 
   it('samples the mixtures for the 3D point cloud alone, without the hull (and not in 2D)', () => {

@@ -8,7 +8,7 @@ describe('"Add pigment..." dialog', () => {
     const fixture = TestBed.createComponent(Explorer);
     fixture.debugElement.injector
       .get(ExplorerState)
-      .selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
+      .selection.set(['lemon-yellow', 'phthalo-blue-red-shade']);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const addButton = () => el.querySelector<HTMLButtonElement>('button.add-pigment')!;

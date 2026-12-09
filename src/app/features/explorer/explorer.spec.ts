@@ -4,7 +4,7 @@ import { ExplorerState } from './explorer-state';
 
 describe('Explorer controls', () => {
   /** Most tests start from the pair yellow + blue; `selection: null` keeps the app's own default. */
-  async function setup(selection: string[] | null = ['lemon-yellow', 'phthalo-blue-reddish']) {
+  async function setup(selection: string[] | null = ['lemon-yellow', 'phthalo-blue-red-shade']) {
     const fixture = TestBed.createComponent(Explorer);
     if (selection) fixture.debugElement.injector.get(ExplorerState).selection.set(selection);
     await fixture.whenStable();
@@ -92,7 +92,7 @@ describe('Explorer controls', () => {
     expect(titles.join(' ')).not.toContain('Viridian');
 
     await click('Lemon yellow'); // any pigment can go, including the first selected
-    await click('Phthalo blue reddish');
+    await click('Phthalo blue (red shade)');
     await click('Cobalt blue');
     expect(ends()).toBe(0);
     expect(dots()).toBe(0);
@@ -131,7 +131,7 @@ describe('Explorer controls', () => {
     expect(chips()).toHaveLength(2);
     chips()[0].querySelector<HTMLButtonElement>('button[matChipRemove]')!.click();
     await fixture.whenStable();
-    expect(chipTexts()).toEqual([expect.stringContaining('Phthalo blue reddish')]);
+    expect(chipTexts()).toEqual([expect.stringContaining('Phthalo blue (red shade)')]);
     expect(ends()).toBe(1);
     expect(el.querySelector('mat-chip-row button[aria-label]')?.getAttribute('aria-label')).toMatch(
       /^Remove /,
