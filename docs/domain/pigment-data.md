@@ -34,6 +34,9 @@ so it cannot drive a physical mixing model (Kubelka-Munk) by itself.
 - `hex` is a display value. Pigments outside the sRGB gamut have clipped hex values, so hex and
   OKLab legitimately differ for saturated cyans, greens and yellows.
 
+- `defaultFavorite` (required boolean): whether the pigment is shown on the plots before the user
+  edits their favorites (ADR 0022). Replaces the old `hideByDefault`.
+
 ## Data corrections
 
 - 2026-11-26: three entries had a hex copied from another pigment (`caput-mortuum`, `nitroso-green`,

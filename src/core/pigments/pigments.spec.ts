@@ -24,6 +24,12 @@ describe('pigment dataset', () => {
     expect(() => validatePigmentDataset(bad)).toThrow(/Duplicate/);
   });
 
+  it('requires defaultFavorite to be a boolean', () => {
+    const p = { ...PIGMENTS[0], defaultFavorite: undefined } as unknown as (typeof PIGMENTS)[0];
+    const bad: PigmentDataset = { ...PIGMENT_DATASET, pigments: [p] };
+    expect(() => validatePigmentDataset(bad)).toThrow(/defaultFavorite/);
+  });
+
   it('keeps Colour Index codes non-unique but ids unique (PBr7 is umber and sienna)', () => {
     const pbr7 = PIGMENTS.filter((p) => p.code === 'PBr7');
     expect(pbr7.length).toBeGreaterThan(1);

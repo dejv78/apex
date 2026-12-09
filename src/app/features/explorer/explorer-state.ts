@@ -12,6 +12,7 @@ import {
 } from '../../../core/mixing/sampling';
 import { PIGMENTS, pigmentById, type Pigment } from '../../../core/pigments/pigments';
 import { DEFAULT_SNAPSHOT, type ExplorerSnapshot } from './explorer-url';
+import { FavoritesStore } from './favorites';
 import { MAX_CONNECTIONS, canAddPigment, selectionHelp, togglePigment } from './selection';
 
 export type ViewMode = ExplorerSnapshot['mode'];
@@ -88,8 +89,12 @@ export class ExplorerState {
     anchored: this.anchored(),
   }));
 
+  /** The user's favorites (stored), absent in tests that do not provide the store. */
+  readonly favorites = inject(FavoritesStore, { optional: true }) ?? new FavoritesStore();
+
+  /** The pigments on the plots: the favorites, or all of them while "show all" is on. */
   readonly visible = computed(() =>
-    this.showHidden() ? PIGMENTS : PIGMENTS.filter((p) => !p.hideByDefault),
+    this.showHidden() ? PIGMENTS : PIGMENTS.filter((p) => this.favorites.isFavorite(p.id)),
   );
 
   /** The lone selected pigment (nothing to mix with yet). */

@@ -39,12 +39,21 @@ describe('ExplorerState', () => {
     expect(state.solo()).toBeNull();
   });
 
-  it('shows hidden pigments only when asked to', () => {
+  it('shows non-favorite pigments only when asked to', () => {
     const state = setup();
     const defaults = state.visible().length;
     expect(defaults).toBeLessThan(state.allPigments.length);
     state.showHidden.set(true);
     expect(state.visible().length).toBe(state.allPigments.length);
+  });
+
+  it('follows the favorites when they change', () => {
+    const state = setup();
+    const before = state.visible().length;
+    state.favorites.toggle('lemon-yellow');
+    expect(state.visible().length).toBe(before - 1);
+    state.favorites.reset();
+    expect(state.visible().length).toBe(before);
   });
 
   it('adds a clicked pigment and removes it when it is clicked again, keeping the others', () => {

@@ -13,7 +13,8 @@ export interface Pigment {
   note?: string;
   extinct?: boolean;
   fugitive?: boolean;
-  hideByDefault?: boolean;
+  /** Shown on the plots by default; the user's own favorites take precedence (ADR 0022). */
+  defaultFavorite: boolean;
 }
 
 export interface PigmentDataset {
@@ -28,6 +29,9 @@ export function validatePigmentDataset(input: PigmentDataset): PigmentDataset {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) throw new Error(`Bad pigment id: ${p.id}`);
     if (ids.has(p.id)) throw new Error(`Duplicate pigment id: ${p.id}`);
     ids.add(p.id);
+    if (typeof p.defaultFavorite !== 'boolean') {
+      throw new Error(`Pigment ${p.id}: defaultFavorite must be a boolean`);
+    }
     if (!p.code || !p.name) throw new Error(`Pigment ${p.id} lacks code or name`);
     if (!/^#[0-9a-f]{6}$/.test(p.hex)) throw new Error(`Pigment ${p.id}: bad hex ${p.hex}`);
     const { l, a, b } = p.oklab;

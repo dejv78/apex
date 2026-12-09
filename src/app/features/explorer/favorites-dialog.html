@@ -1,0 +1,101 @@
+<div class="title-row">
+  <h2 mat-dialog-title>Favorite pigments</h2>
+  <button
+    type="button"
+    mat-icon-button
+    class="reset"
+    title="Reset to default favorites"
+    aria-label="Reset to default favorites"
+    [disabled]="!favorites.isCustomized()"
+    (click)="favorites.reset()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 5V2L7 6.5 12 11V8c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"
+      />
+    </svg>
+  </button>
+</div>
+<mat-dialog-content class="picker">
+  <label class="search">
+    <span class="label">Search by name or code</span>
+    <input
+      type="search"
+      autocomplete="off"
+      cdkFocusInitial
+      placeholder="e.g. cobalt, PB28"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+  </label>
+
+  <div class="controls">
+    <span class="label" id="fav-order-label">Order</span>
+    <mat-button-toggle-group
+      class="order"
+      aria-labelledby="fav-order-label"
+      [value]="order()"
+      (change)="order.set($event.value)"
+    >
+      <mat-button-toggle value="hue">By hue</mat-button-toggle>
+      <mat-button-toggle value="name">By name</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="families" role="group" aria-label="Color family">
+    <button
+      type="button"
+      class="family"
+      [class.on]="family() === 'all'"
+      [attr.aria-pressed]="family() === 'all'"
+      (click)="family.set('all')"
+    >
+      All ({{ counts().get('all') ?? 0 }})
+    </button>
+    @for (f of families; track f.id) {
+      <button
+        type="button"
+        class="family"
+        [class.on]="family() === f.id"
+        [attr.aria-pressed]="family() === f.id"
+        [disabled]="!counts().get(f.id)"
+        (click)="family.set(f.id)"
+      >
+        {{ f.label }} ({{ counts().get(f.id) ?? 0 }})
+      </button>
+    }
+  </div>
+
+  <ul class="list" aria-label="Pigments">
+    @for (p of results(); track p.id) {
+      <li>
+        <button
+          type="button"
+          class="row"
+          [class.selected]="favorites.isFavorite(p.id)"
+          [attr.aria-pressed]="favorites.isFavorite(p.id)"
+          [attr.aria-label]="'Favorite: ' + p.code + ' ' + p.name"
+          (click)="toggle(p)"
+        >
+          <span class="swatch" [style.background]="p.hex"></span>
+          <span class="code">{{ p.code }}</span>
+          <span class="name">{{ p.name }}</span>
+          <svg
+            class="star"
+            [class.on]="favorites.isFavorite(p.id)"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" />
+          </svg>
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">No pigments match.</li>
+    }
+  </ul>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <span class="count">{{ favorites.count() }} favorites</span>
+  <button mat-flat-button mat-dialog-close>Done</button>
+</mat-dialog-actions>

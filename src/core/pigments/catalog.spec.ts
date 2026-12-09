@@ -133,11 +133,12 @@ describe('sortPigments', () => {
 });
 
 describe('findPigments', () => {
-  it('lists every pigment, including the ones hidden from the plot, when nothing is asked', () => {
+  it('lists every pigment, including the non-favorites, when nothing is asked', () => {
     expect(findPigments(PIGMENTS, { query: '', family: 'all', order: 'name' })).toHaveLength(
       PIGMENTS.length,
     );
-    expect(PIGMENTS.some((p) => p.hideByDefault)).toBe(true);
+    expect(PIGMENTS.some((p) => !p.defaultFavorite)).toBe(true);
+    expect(PIGMENTS.some((p) => p.defaultFavorite)).toBe(true);
   });
 
   it('combines the family filter, the search and the order', () => {

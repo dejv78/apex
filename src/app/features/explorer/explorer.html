@@ -133,12 +133,26 @@
     }
 
     <h2>View</h2>
-    <mat-slide-toggle
-      [checked]="state.showHidden()"
-      (change)="state.showHidden.set($event.checked)"
-    >
-      Show all available pigments ({{ state.allPigments.length }})
-    </mat-slide-toggle>
+    <div class="toggle-row">
+      <mat-slide-toggle
+        [checked]="state.showHidden()"
+        (change)="state.showHidden.set($event.checked)"
+      >
+        Show all available pigments ({{ state.allPigments.length }})
+      </mat-slide-toggle>
+      <button
+        type="button"
+        mat-icon-button
+        class="edit-favorites"
+        title="Edit favorite pigments"
+        aria-label="Edit favorite pigments"
+        (click)="openFavorites()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" />
+        </svg>
+      </button>
+    </div>
     <mat-slide-toggle
       [checked]="state.showMixtureGamut()"
       (change)="state.showMixtureGamut.set($event.checked)"

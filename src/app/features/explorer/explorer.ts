@@ -84,4 +84,10 @@ export class Explorer {
     // The explorer's injector, so the dialog shares this page's `ExplorerState`.
     openPigmentPicker(this.injector);
   }
+
+  /** Opens the favorites editor (ADR 0022), loaded on demand like the picker. */
+  protected async openFavorites(): Promise<void> {
+    const { openFavoritesDialog } = await import('./open-favorites-dialog');
+    openFavoritesDialog(this.injector);
+  }
 }

@@ -1,0 +1,26 @@
+/* The rest comes from pigment-picker.scss. */
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 0.75rem;
+}
+.reset svg {
+  display: block; /* not inline, which would push it below the middle of the button */
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.star {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.star.on {
+  fill: #e0a800;
+  stroke: #8a6500;
+}
