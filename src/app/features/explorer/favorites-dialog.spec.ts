@@ -35,6 +35,15 @@ describe('favorites dialog', () => {
 
   afterEach(() => document.querySelectorAll('app-favorites-dialog').forEach((d) => d.remove()));
 
+  it('marks extinct pigments with an "e" in a circle behind the name, and only those', async () => {
+    const { open, dialog } = await setup();
+    await open();
+    const marks = dialog()!.querySelectorAll('button.row app-extinct-mark');
+    expect(marks).toHaveLength(PIGMENTS.filter((p) => p.extinct).length);
+    expect(marks[0].getAttribute('title')).toBe('Extinct pigment (No longer in production)');
+    expect(marks[0].parentElement!.classList).toContain('name');
+  });
+
   it('marks fugitive pigments with a warning triangle behind the name, and only those', async () => {
     const { open, dialog } = await setup();
     await open();

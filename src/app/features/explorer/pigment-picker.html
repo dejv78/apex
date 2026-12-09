@@ -67,6 +67,9 @@
             @if (p.fugitive) {
               <app-fugitive-mark />
             }
+            @if (p.extinct) {
+              <app-extinct-mark />
+            }
           </span>
           @if (isSelected(p)) {
             <svg class="tick" viewBox="0 0 24 24" aria-label="Selected">

@@ -12,6 +12,7 @@ import {
 } from '../../../core/pigments/catalog';
 import { hexToSrgb, readableTextColor } from '../../../core/color/color';
 import type { Pigment } from '../../../core/pigments/pigments';
+import { ExtinctMark } from './extinct-mark';
 import { FugitiveMark } from './fugitive-mark';
 import { ExplorerState } from './explorer-state';
 
@@ -27,7 +28,7 @@ import { ExplorerState } from './explorer-state';
 @Component({
   selector: 'app-pigment-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FugitiveMark, MatButtonModule, MatButtonToggleModule, MatDialogModule],
+  imports: [ExtinctMark, FugitiveMark, MatButtonModule, MatButtonToggleModule, MatDialogModule],
   templateUrl: './pigment-picker.html',
   styleUrl: './pigment-picker.scss',
 })

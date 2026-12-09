@@ -11,6 +11,7 @@ import {
   matchesQuery,
 } from '../../../core/pigments/catalog';
 import type { Pigment } from '../../../core/pigments/pigments';
+import { ExtinctMark } from './extinct-mark';
 import { FugitiveMark } from './fugitive-mark';
 import { ExplorerState } from './explorer-state';
 
@@ -23,7 +24,7 @@ import { ExplorerState } from './explorer-state';
 @Component({
   selector: 'app-favorites-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FugitiveMark, MatButtonModule, MatButtonToggleModule, MatDialogModule],
+  imports: [ExtinctMark, FugitiveMark, MatButtonModule, MatButtonToggleModule, MatDialogModule],
   templateUrl: './favorites-dialog.html',
   styleUrls: ['./pigment-picker.scss', './favorites-dialog.scss'],
 })

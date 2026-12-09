@@ -52,6 +52,15 @@ describe('Explorer controls', () => {
     expect(chips[1].querySelector('app-fugitive-mark')).toBeNull();
   });
 
+  it('marks an extinct pigment chip with an "e" in a circle, and a pigment in production without', async () => {
+    const { el } = await setup(['smalt', 'lemon-yellow']);
+    const chips = Array.from(el.querySelectorAll('mat-chip-row'));
+    expect(chips[0].querySelector('app-extinct-mark')?.getAttribute('title')).toBe(
+      'Extinct pigment (No longer in production)',
+    );
+    expect(chips[1].querySelector('app-extinct-mark')).toBeNull();
+  });
+
   it('shows only the basic controls, with the rest inside a collapsed "Advanced" accordion', async () => {
     const { el } = await setup();
     const panel = el.querySelector('mat-expansion-panel')!;

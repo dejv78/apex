@@ -18,6 +18,7 @@ import { ExplorerState } from './explorer-state';
 import { fromQuery, toQuery } from './explorer-url';
 import { ExplorerUrlSync } from './explorer-url-sync';
 import { helpParts } from './selection';
+import { ExtinctMark } from './extinct-mark';
 import { FugitiveMark } from './fugitive-mark';
 import { Plot2d } from './plot-2d';
 import { Plot3d } from './plot-3d';
@@ -33,6 +34,7 @@ import { Plot3d } from './plot-3d';
     MatExpansionModule,
     MatSlideToggleModule,
     MatToolbarModule,
+    ExtinctMark,
     FugitiveMark,
     Plot2d,
     Plot3d,
