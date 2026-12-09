@@ -44,6 +44,10 @@ so it cannot drive a physical mixing model (Kubelka-Munk) by itself.
   re-measured (both OKLab and hex). `phthalo-turquoise` was replaced by `aqua-green` (Winsor &
   Newton; pigment PALOMAR TURQUOISE, no CI index, code `P-T`). `nitroso-green` was removed because
   Artist Pigments no longer lists a watercolour measurement for it.
+- 2026-12-09: `manganese-blue-nova` was renamed `manganese-blue-hue` ("Manganese blue hue"),
+  because "nova" is a brand's product name. The id changed too, with no mapping: the pigment had
+  only just become part of the default mix and no links to it existed. (Aqua green keeps its
+  brand-bound name: only one maker sells that pigment.)
 - `pigments.spec.ts` guards this: hex must match the clamped OKLab value within a tolerance.
 
 Pigments without a Colour Index name use a short made-up code (e.g. `P-T`); the `note` says why.

@@ -1022,8 +1022,8 @@
       "defaultFavorite": true
     },
     {
-      "id": "manganese-blue-nova",
-      "name": "Manganese blue nova",
+      "id": "manganese-blue-hue",
+      "name": "Manganese blue hue",
       "code": "PB15",
       "oklab": {
         "l": 0.6161,

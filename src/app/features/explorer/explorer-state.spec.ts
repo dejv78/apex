@@ -13,12 +13,12 @@ describe('ExplorerState', () => {
     expect(state.selection()).toEqual([
       'aureolin-hue',
       'quinacridone-magenta',
-      'manganese-blue-nova',
+      'manganese-blue-hue',
     ]);
     expect(state.pairs().map((p) => [p.a.id, p.b.id])).toEqual([
       ['aureolin-hue', 'quinacridone-magenta'],
-      ['aureolin-hue', 'manganese-blue-nova'],
-      ['quinacridone-magenta', 'manganese-blue-nova'],
+      ['aureolin-hue', 'manganese-blue-hue'],
+      ['quinacridone-magenta', 'manganese-blue-hue'],
     ]);
     expect(state.showMixtureGamut()).toBe(true);
     expect(state.mixtureSamples().length).toBeGreaterThan(5000);

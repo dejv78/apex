@@ -19,7 +19,7 @@ export interface ExplorerSnapshot {
 
 /** The state of a fresh page. Only what differs from it is written to the address. */
 export const DEFAULT_SNAPSHOT: Readonly<ExplorerSnapshot> = {
-  selection: ['aureolin-hue', 'quinacridone-magenta', 'manganese-blue-nova'],
+  selection: ['aureolin-hue', 'quinacridone-magenta', 'manganese-blue-hue'],
   mode: '2d',
   showHidden: false,
   showMixtureGamut: true,

@@ -50,12 +50,12 @@ describe('Explorer address sync', () => {
     expect(location.search).toBe('');
     await click('Viridian');
     expect(location.search).toBe(
-      '?p=aureolin-hue,quinacridone-magenta,manganese-blue-nova,viridian',
+      '?p=aureolin-hue,quinacridone-magenta,manganese-blue-hue,viridian',
     );
     await click('Viridian');
     expect(location.search).toBe(''); // back to the default mix: a clean address
     await click('Aureolin hue');
-    expect(location.search).toBe('?p=quinacridone-magenta,manganese-blue-nova');
+    expect(location.search).toBe('?p=quinacridone-magenta,manganese-blue-hue');
     await fixture.whenStable();
     expect(history.length).toBe(entries);
     expect(location.pathname).toBe('/');
@@ -79,7 +79,7 @@ describe('Explorer address sync', () => {
       await fixture.whenStable();
       expect(writeText).toHaveBeenCalledWith(location.href);
       expect(location.href).toContain(
-        '?p=aureolin-hue,quinacridone-magenta,manganese-blue-nova,viridian',
+        '?p=aureolin-hue,quinacridone-magenta,manganese-blue-hue,viridian',
       );
       const button = el.querySelector<HTMLButtonElement>('button.copy-link')!;
       expect(button.getAttribute('title')).toBe('Link copied'); // the icon turns into a tick

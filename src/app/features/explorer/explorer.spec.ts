@@ -34,7 +34,7 @@ describe('Explorer controls', () => {
     expect(chipTexts()).toEqual([
       expect.stringContaining('Aureolin hue'),
       expect.stringContaining('Quinacridone magenta'),
-      expect.stringContaining('Manganese blue nova'),
+      expect.stringContaining('Manganese blue hue'),
     ]);
     expect(el.querySelector('mat-select')).toBeNull(); // chips replace the dropdowns
   });
