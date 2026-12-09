@@ -37,7 +37,7 @@ describe('Explorer address sync', () => {
   });
 
   it('opens the default mix for a plain address, and for a link it cannot make sense of', async () => {
-    expect((await setup('/')).chips()).toHaveLength(2);
+    expect((await setup('/')).chips()).toHaveLength(3);
     TestBed.resetTestingModule();
     const { chips } = await setup('/?p=nonsense,viridian&view=up');
     expect(chips()).toHaveLength(1);
@@ -49,11 +49,13 @@ describe('Explorer address sync', () => {
     const entries = history.length;
     expect(location.search).toBe('');
     await click('Viridian');
-    expect(location.search).toBe('?p=lemon-yellow,phthalo-blue-reddish,viridian');
+    expect(location.search).toBe(
+      '?p=aureolin-hue,quinacridone-magenta,manganese-blue-nova,viridian',
+    );
     await click('Viridian');
     expect(location.search).toBe(''); // back to the default mix: a clean address
-    await click('Lemon yellow');
-    expect(location.search).toBe('?p=phthalo-blue-reddish');
+    await click('Aureolin hue');
+    expect(location.search).toBe('?p=quinacridone-magenta,manganese-blue-nova');
     await fixture.whenStable();
     expect(history.length).toBe(entries);
     expect(location.pathname).toBe('/');
@@ -76,7 +78,9 @@ describe('Explorer address sync', () => {
       el.querySelector<HTMLButtonElement>('button.copy-link')!.click();
       await fixture.whenStable();
       expect(writeText).toHaveBeenCalledWith(location.href);
-      expect(location.href).toContain('?p=lemon-yellow,phthalo-blue-reddish,viridian');
+      expect(location.href).toContain(
+        '?p=aureolin-hue,quinacridone-magenta,manganese-blue-nova,viridian',
+      );
       const button = el.querySelector<HTMLButtonElement>('button.copy-link')!;
       expect(button.getAttribute('title')).toBe('Link copied'); // the icon turns into a tick
       expect(el.querySelector('[role=status]')!.textContent).toContain('Link copied');

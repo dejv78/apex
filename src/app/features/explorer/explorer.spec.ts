@@ -3,8 +3,10 @@ import { Explorer } from './explorer';
 import { ExplorerState } from './explorer-state';
 
 describe('Explorer controls', () => {
-  async function setup() {
+  /** Most tests start from the pair yellow + blue; `selection: null` keeps the app's own default. */
+  async function setup(selection: string[] | null = ['lemon-yellow', 'phthalo-blue-reddish']) {
     const fixture = TestBed.createComponent(Explorer);
+    if (selection) fixture.debugElement.injector.get(ExplorerState).selection.set(selection);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const flush = () => fixture.whenStable();
@@ -24,14 +26,15 @@ describe('Explorer controls', () => {
     return { fixture, el, click, dots, ends, chips, chipTexts, marker };
   }
 
-  it('starts with a pre-selected pair, shown as a chip for each pigment', async () => {
-    const { el, dots, ends, chipTexts } = await setup();
+  it('starts with a pre-selected yellow, magenta and cyan, shown as a chip for each pigment', async () => {
+    const { el, dots, ends, chipTexts } = await setup(null);
     expect(dots()).toBeGreaterThan(10);
-    expect(ends()).toBe(2);
+    expect(ends()).toBe(3);
     expect(el.querySelector('.anchor-ring')).toBeNull(); // no anchor: all pigments are equal
     expect(chipTexts()).toEqual([
-      expect.stringContaining('Lemon yellow'),
-      expect.stringContaining('Phthalo blue reddish'),
+      expect.stringContaining('Aureolin hue'),
+      expect.stringContaining('Quinacridone magenta'),
+      expect.stringContaining('Manganese blue nova'),
     ]);
     expect(el.querySelector('mat-select')).toBeNull(); // chips replace the dropdowns
   });

@@ -1,10 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { PIGMENTS } from '../../../core/pigments/pigments';
 import { Explorer } from './explorer';
+import { ExplorerState } from './explorer-state';
 
 describe('"Add pigment..." dialog', () => {
   async function setup() {
     const fixture = TestBed.createComponent(Explorer);
+    fixture.debugElement.injector
+      .get(ExplorerState)
+      .selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const addButton = () => el.querySelector<HTMLButtonElement>('button.add-pigment')!;

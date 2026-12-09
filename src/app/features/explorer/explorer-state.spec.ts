@@ -7,12 +7,18 @@ describe('ExplorerState', () => {
     return TestBed.inject(ExplorerState);
   }
 
-  it('starts in 2D with a pre-selected pair and the mixture gamut shown', () => {
+  it('starts in 2D with a yellow, magenta and cyan pigment selected and the mixture gamut shown', () => {
     const state = setup();
     expect(state.mode()).toBe('2d');
-    expect(state.selection()).toEqual(['lemon-yellow', 'phthalo-blue-reddish']);
+    expect(state.selection()).toEqual([
+      'aureolin-hue',
+      'quinacridone-magenta',
+      'manganese-blue-nova',
+    ]);
     expect(state.pairs().map((p) => [p.a.id, p.b.id])).toEqual([
-      ['lemon-yellow', 'phthalo-blue-reddish'],
+      ['aureolin-hue', 'quinacridone-magenta'],
+      ['aureolin-hue', 'manganese-blue-nova'],
+      ['quinacridone-magenta', 'manganese-blue-nova'],
     ]);
     expect(state.showMixtureGamut()).toBe(true);
     expect(state.mixtureSamples().length).toBeGreaterThan(5000);
@@ -58,6 +64,7 @@ describe('ExplorerState', () => {
 
   it('adds a clicked pigment and removes it when it is clicked again, keeping the others', () => {
     const state = setup();
+    state.selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
     const byId = (id: string) => state.allPigments.find((p) => p.id === id)!;
     state.pick(byId('viridian'));
     expect(state.selection()).toEqual(['lemon-yellow', 'phthalo-blue-reddish', 'viridian']);
@@ -69,6 +76,7 @@ describe('ExplorerState', () => {
 
   it('gives every selected pigment a trail to every other', () => {
     const state = setup();
+    state.selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
     const byId = (id: string) => state.allPigments.find((p) => p.id === id)!;
     state.pick(byId('viridian'));
     state.pick(byId('ultramarine-deep'));
@@ -138,6 +146,7 @@ describe('ExplorerState', () => {
 
   it('unselects a pigment by id, leaving the others in order', () => {
     const state = setup();
+    state.selection.set(['lemon-yellow', 'phthalo-blue-reddish']);
     state.unselect('lemon-yellow');
     expect(state.selection()).toEqual(['phthalo-blue-reddish']);
     state.unselect('not-selected');
