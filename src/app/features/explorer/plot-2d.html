@@ -1,5 +1,7 @@
 <svg
-  [attr.viewBox]="viewBox"
+  [attr.viewBox]="viewBox()"
+  [style.--zoom]="zoom()"
+  [class.zoomed]="zoomed()"
   role="img"
   aria-label="Pigments on the OKLab a/b plane, with hue angles and a and b axes"
 >
@@ -107,7 +109,13 @@
       }
     }
     @for (dot of t.dots; track $index) {
-      <circle class="dot" [attr.cx]="dot.x" [attr.cy]="dot.y" r="4.5" [attr.fill]="dot.hex">
+      <circle
+        class="dot"
+        [attr.cx]="dot.x"
+        [attr.cy]="dot.y"
+        [attr.r]="dotR()"
+        [attr.fill]="dot.hex"
+      >
         <title>{{ dot.tip }}</title>
       </circle>
     }
@@ -138,8 +146,24 @@
   }
   <!-- Click targets, drawn last so that path dots and end markers never block a click. -->
   @for (m of markers(); track m.pigment.id) {
-    <circle class="hit" [attr.cx]="m.x" [attr.cy]="m.y" r="9" (click)="pick(m.pigment)">
+    <circle class="hit" [attr.cx]="m.x" [attr.cy]="m.y" [attr.r]="hitR()" (click)="pick(m.pigment)">
       <title>{{ label(m.pigment) }}</title>
     </circle>
   }
 </svg>
+@if (zoomed()) {
+  <button
+    type="button"
+    mat-icon-button
+    class="reset"
+    title="Show the whole plot"
+    aria-label="Reset zoom"
+    (click)="resetZoom()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 5V2L7 6.5 12 11V8c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"
+      />
+    </svg>
+  </button>
+}
