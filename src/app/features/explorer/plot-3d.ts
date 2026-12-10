@@ -1,3 +1,5 @@
+import { MatIconButton } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,6 +27,7 @@ const distance = (a: Oklab, b: Oklab) => Math.hypot(a.l - b.l, a.a - b.a, a.b - 
 @Component({
   selector: 'app-plot-3d',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [MatButtonToggleModule, MatIconButton],
   templateUrl: './plot-3d.html',
   styleUrl: './plot-3d.scss',
 })
@@ -41,7 +44,6 @@ export class Plot3d {
     { id: 'top', label: 'Top', hint: 'Look straight down: the a/b plane' },
     { id: 'front', label: 'Front', hint: 'Lightness against a' },
     { id: 'side', label: 'Side', hint: 'Lightness against b' },
-    { id: 'reset', label: 'Reset', hint: 'Three-quarter view' },
   ];
 
   /** The mixing path (or the lone selected pigment) in the form the scene draws. */

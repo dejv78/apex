@@ -5,12 +5,34 @@
       The 3D view needs WebGL, which is not available in this browser. The 2D view works without it.
     </p>
   } @else {
-    <div class="views" role="group" aria-label="Camera views">
-      @for (view of views; track view.id) {
-        <button type="button" [title]="view.hint" (click)="setView(view.id)">
-          {{ view.label }}
-        </button>
-      }
+    <div class="controls">
+      <mat-button-toggle-group
+        #group="matButtonToggleGroup"
+        class="views"
+        aria-label="Camera views"
+        [value]="null"
+        (change)="setView($event.value); group.value = null"
+      >
+        @for (view of views; track view.id) {
+          <mat-button-toggle [value]="view.id" [title]="view.hint">{{
+            view.label
+          }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+      <button
+        type="button"
+        mat-icon-button
+        class="reset"
+        title="Reset to the three-quarter view"
+        aria-label="Reset view"
+        (click)="setView('reset')"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 5V2L7 6.5 12 11V8c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"
+          />
+        </svg>
+      </button>
     </div>
   }
   @if (hover(); as h) {
